@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* RGB channels so tailwind.config.ts can add alpha; lib/theme.ts mirrors them as hex. SEÇ Atlas: the brand's navy ink on its own cool white,
+   and the same navy as the ground in the dark. */
+@layer base {
+  :root {
+    --background: 245 247 250;
+    --foreground: 15 42 67;
+    --card: 255 255 255;
+    --card-foreground: 15 42 67;
+    --primary: 15 42 67;
+    --primary-foreground: 255 255 255;
+    --secondary: 230 234 240;
+    --secondary-foreground: 15 42 67;
+    --muted: 230 234 240;
+    --muted-foreground: 85 103 122;
+    --destructive: 196 30 48;
+    --destructive-foreground: 255 255 255;
+    --border: 221 227 234;
+    --input: 232 236 242;
+  }
+
+  .dark:root {
+    --background: 11 32 54;
+    --foreground: 245 247 250;
+    --card: 20 48 76;
+    --card-foreground: 245 247 250;
+    --primary: 52 211 153;
+    --primary-foreground: 11 32 54;
+    --secondary: 28 58 88;
+    --secondary-foreground: 245 247 250;
+    --muted: 28 58 88;
+    --muted-foreground: 160 178 196;
+    --destructive: 255 107 107;
+    --destructive-foreground: 11 32 54;
+    --border: 40 70 100;
+    --input: 28 58 88;
+  }
+}
+
+/* react-native-web lets Text flex-shrink (native Yoga does not), so a one-line
+   tab label in the fixed-height tab item gets squeezed and clips its glyphs. */
+[role="tablist"] [role="tab"] > div[dir] {
+  flex-shrink: 0;
+}

@@ -1,0 +1,46 @@
+{
+  "expo": {
+    "name": "SEÇ Atlas",
+    "slug": "p8ac27c5b01584bf38781b14dcc3ac122",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "scheme": "p8ac27c5b01584bf38781b14dcc3ac122",
+    "platforms": [
+      "ios",
+      "android",
+      "web"
+    ],
+    "ios": {
+      "supportsTablet": false,
+      "requireFullScreen": true,
+      "bundleIdentifier": "app.p8ac27c5b01584bf38781b14dcc3ac122"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": [
+      "./plugins/lovable-android-min-sdk",
+      "expo-router",
+      "expo-asset",
+      "expo-status-bar",
+      "expo-web-browser",
+      "expo-image",
+      "expo-font",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Yönetici panelinde hizmet, paket ve profil görseli seçebilmeniz için fotoğraflarınıza erişilir.",
+          "cameraPermission": false,
+          "microphonePermission": false
+        }
+      ]
+    ],
+    "android": {
+      "package": "app.p8ac27c5b01584bf38781b14dcc3ac122",
+      "versionCode": 2
+    }
+  }
+}

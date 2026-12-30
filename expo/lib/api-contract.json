@@ -1,0 +1,1439 @@
+{
+  "apiVersion": 1,
+  "unknownEnumValue": "__unknown__",
+  "operations": [
+    {
+      "name": "createPackage",
+      "method": "POST",
+      "path": "/api/public/admin/packages",
+      "file": "src/routes/api/public/admin.packages.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 150
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 4000
+          },
+          "price": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000000
+          },
+          "isActive": {
+            "type": "boolean"
+          },
+          "serviceIds": {
+            "maxItems": 200,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            }
+          },
+          "image": {
+            "type": "object",
+            "properties": {
+              "base64": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 7000000
+              },
+              "mime": {
+                "type": "string",
+                "enum": [
+                  "image/jpeg",
+                  "image/png",
+                  "image/webp"
+                ]
+              }
+            },
+            "required": [
+              "base64",
+              "mime"
+            ]
+          },
+          "category": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "priceUnit": {
+            "type": "string",
+            "maxLength": 30
+          }
+        },
+        "required": [
+          "name",
+          "description",
+          "price",
+          "isActive",
+          "serviceIds"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "createService",
+      "method": "POST",
+      "path": "/api/public/admin/services",
+      "file": "src/routes/api/public/admin.services.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 150
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 4000
+          },
+          "price": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000000
+          },
+          "deliveryNote": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "isActive": {
+            "type": "boolean"
+          },
+          "image": {
+            "type": "object",
+            "properties": {
+              "base64": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 7000000
+              },
+              "mime": {
+                "type": "string",
+                "enum": [
+                  "image/jpeg",
+                  "image/png",
+                  "image/webp"
+                ]
+              }
+            },
+            "required": [
+              "base64",
+              "mime"
+            ]
+          },
+          "category": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "priceUnit": {
+            "type": "string",
+            "maxLength": 30
+          }
+        },
+        "required": [
+          "name",
+          "description",
+          "price",
+          "deliveryNote",
+          "isActive"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "deleteMyAccount",
+      "method": "DELETE",
+      "path": "/api/public/account",
+      "file": "src/routes/api/public/account.ts",
+      "summary": "Closes the caller's own membership for good",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ok"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "deleteOrder",
+      "method": "DELETE",
+      "path": "/api/public/orders/$id",
+      "file": "src/routes/api/public/orders.$id.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ok"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "deletePackage",
+      "method": "DELETE",
+      "path": "/api/public/admin/packages/$id",
+      "file": "src/routes/api/public/admin.packages.$id.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ok"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "deleteService",
+      "method": "DELETE",
+      "path": "/api/public/admin/services/$id",
+      "file": "src/routes/api/public/admin.services.$id.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ok"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "getAdminCatalog",
+      "method": "GET",
+      "path": "/api/public/admin/catalog",
+      "file": "src/routes/api/public/admin.catalog.ts",
+      "summary": "Everything the admin manages, hidden services and packages included; isAdmin is false for anyone else",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "isAdmin": {
+            "type": "boolean"
+          },
+          "catalog": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "owner": {
+                    "type": "object",
+                    "properties": {
+                      "fullName": {
+                        "type": "string"
+                      },
+                      "profession": {
+                        "type": "string"
+                      },
+                      "education": {
+                        "type": "string"
+                      },
+                      "about": {
+                        "type": "string"
+                      },
+                      "photoUrl": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "payeeName": {
+                        "type": "string"
+                      },
+                      "iban": {
+                        "type": "string"
+                      },
+                      "bankName": {
+                        "type": "string"
+                      },
+                      "whatsappNumber": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "fullName",
+                      "profession",
+                      "education",
+                      "about",
+                      "photoUrl",
+                      "payeeName",
+                      "iban",
+                      "bankName",
+                      "whatsappNumber"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "services": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "description": {
+                          "type": "string"
+                        },
+                        "price": {
+                          "type": "number"
+                        },
+                        "deliveryNote": {
+                          "type": "string"
+                        },
+                        "imageUrl": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "isActive": {
+                          "type": "boolean"
+                        },
+                        "category": {
+                          "type": "string"
+                        },
+                        "priceUnit": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "name",
+                        "description",
+                        "price",
+                        "deliveryNote",
+                        "imageUrl",
+                        "isActive",
+                        "category",
+                        "priceUnit"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "packages": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "description": {
+                          "type": "string"
+                        },
+                        "price": {
+                          "type": "number"
+                        },
+                        "imageUrl": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "isActive": {
+                          "type": "boolean"
+                        },
+                        "serviceIds": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "format": "uuid",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                          }
+                        },
+                        "category": {
+                          "type": "string"
+                        },
+                        "priceUnit": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "name",
+                        "description",
+                        "price",
+                        "imageUrl",
+                        "isActive",
+                        "serviceIds",
+                        "category",
+                        "priceUnit"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "owner",
+                  "services",
+                  "packages"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "isAdmin",
+          "catalog"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "getCatalog",
+      "method": "GET",
+      "path": "/api/public/catalog",
+      "file": "src/routes/api/public/catalog.ts",
+      "summary": "The owner's public profile, payment details and the published services and packages",
+      "public": true,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "owner": {
+            "type": "object",
+            "properties": {
+              "fullName": {
+                "type": "string"
+              },
+              "profession": {
+                "type": "string"
+              },
+              "education": {
+                "type": "string"
+              },
+              "about": {
+                "type": "string"
+              },
+              "photoUrl": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "payeeName": {
+                "type": "string"
+              },
+              "iban": {
+                "type": "string"
+              },
+              "bankName": {
+                "type": "string"
+              },
+              "whatsappNumber": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "fullName",
+              "profession",
+              "education",
+              "about",
+              "photoUrl",
+              "payeeName",
+              "iban",
+              "bankName",
+              "whatsappNumber"
+            ],
+            "additionalProperties": false
+          },
+          "services": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "price": {
+                  "type": "number"
+                },
+                "deliveryNote": {
+                  "type": "string"
+                },
+                "imageUrl": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "isActive": {
+                  "type": "boolean"
+                },
+                "category": {
+                  "type": "string"
+                },
+                "priceUnit": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "description",
+                "price",
+                "deliveryNote",
+                "imageUrl",
+                "isActive",
+                "category",
+                "priceUnit"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "packages": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "price": {
+                  "type": "number"
+                },
+                "imageUrl": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "isActive": {
+                  "type": "boolean"
+                },
+                "serviceIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  }
+                },
+                "category": {
+                  "type": "string"
+                },
+                "priceUnit": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "description",
+                "price",
+                "imageUrl",
+                "isActive",
+                "serviceIds",
+                "category",
+                "priceUnit"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "owner",
+          "services",
+          "packages"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "getLinks",
+      "method": "GET",
+      "path": "/api/public/links",
+      "file": "src/routes/api/public/links.ts",
+      "summary": "The web pages the app sends people to",
+      "public": true,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "privacyUrl": {
+            "type": "string"
+          },
+          "resetPasswordUrl": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "privacyUrl",
+          "resetPasswordUrl"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "getMyAccount",
+      "method": "GET",
+      "path": "/api/public/account",
+      "file": "src/routes/api/public/account.ts",
+      "summary": "The signed-in person's own membership details",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "isAdmin": {
+            "type": "boolean"
+          },
+          "email": {
+            "type": "string"
+          },
+          "fullName": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string"
+          },
+          "company": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "isAdmin",
+          "email",
+          "fullName",
+          "phone",
+          "company"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "listMyOrders",
+      "method": "GET",
+      "path": "/api/public/orders/mine",
+      "file": "src/routes/api/public/orders.mine.ts",
+      "summary": "The signed-in member's own payment notifications, newest first",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "orders": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "orderNo": {
+                  "type": "number"
+                },
+                "customerName": {
+                  "type": "string"
+                },
+                "customerPhone": {
+                  "type": "string"
+                },
+                "note": {
+                  "type": "string"
+                },
+                "total": {
+                  "type": "number"
+                },
+                "status": {
+                  "type": "string"
+                },
+                "createdAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                },
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                      },
+                      "kind": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "price": {
+                        "type": "number"
+                      },
+                      "details": {
+                        "type": "string"
+                      },
+                      "deliveryRequest": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "kind",
+                      "name",
+                      "price",
+                      "details",
+                      "deliveryRequest"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "orderNo",
+                "customerName",
+                "customerPhone",
+                "note",
+                "total",
+                "status",
+                "createdAt",
+                "items"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "orders"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "listOrders",
+      "method": "GET",
+      "path": "/api/public/orders",
+      "file": "src/routes/api/public/orders.ts",
+      "summary": "The admin's payment notifications, newest first",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "orders": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "orderNo": {
+                  "type": "number"
+                },
+                "customerName": {
+                  "type": "string"
+                },
+                "customerPhone": {
+                  "type": "string"
+                },
+                "note": {
+                  "type": "string"
+                },
+                "total": {
+                  "type": "number"
+                },
+                "status": {
+                  "type": "string"
+                },
+                "createdAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                },
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                      },
+                      "kind": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "price": {
+                        "type": "number"
+                      },
+                      "details": {
+                        "type": "string"
+                      },
+                      "deliveryRequest": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "kind",
+                      "name",
+                      "price",
+                      "details",
+                      "deliveryRequest"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "orderNo",
+                "customerName",
+                "customerPhone",
+                "note",
+                "total",
+                "status",
+                "createdAt",
+                "items"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "orders"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "saveMyProfile",
+      "method": "PUT",
+      "path": "/api/public/account",
+      "file": "src/routes/api/public/account.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "fullName": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 120
+          },
+          "phone": {
+            "type": "string",
+            "maxLength": 30
+          },
+          "company": {
+            "type": "string",
+            "maxLength": 150
+          }
+        },
+        "required": [
+          "fullName",
+          "phone",
+          "company"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ok"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "submitOrder",
+      "method": "POST",
+      "path": "/api/public/orders",
+      "file": "src/routes/api/public/orders.ts",
+      "summary": "A member reports a bank transfer for the services they picked",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "customerName": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 120
+          },
+          "customerPhone": {
+            "type": "string",
+            "maxLength": 30
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 1000
+          },
+          "items": {
+            "minItems": 1,
+            "maxItems": 40,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "service",
+                    "package"
+                  ]
+                },
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "details": {
+                  "type": "string",
+                  "maxLength": 2000
+                },
+                "deliveryRequest": {
+                  "type": "string",
+                  "maxLength": 200
+                }
+              },
+              "required": [
+                "kind",
+                "id",
+                "details",
+                "deliveryRequest"
+              ]
+            }
+          }
+        },
+        "required": [
+          "customerName",
+          "customerPhone",
+          "note",
+          "items"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "orderNo": {
+            "type": "number"
+          },
+          "total": {
+            "type": "number"
+          },
+          "whatsappUrl": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "orderNo",
+          "total",
+          "whatsappUrl"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "updateOrderStatus",
+      "method": "PATCH",
+      "path": "/api/public/orders/$id",
+      "file": "src/routes/api/public/orders.$id.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "confirmed",
+              "rejected"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "status"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ok"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "updateOwnerProfile",
+      "method": "PATCH",
+      "path": "/api/public/admin/profile",
+      "file": "src/routes/api/public/admin.profile.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "fullName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "profession": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "education": {
+            "type": "string",
+            "maxLength": 600
+          },
+          "about": {
+            "type": "string",
+            "maxLength": 3000
+          },
+          "payeeName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "iban": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 40
+          },
+          "bankName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "whatsappNumber": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 20
+          },
+          "photo": {
+            "type": "object",
+            "properties": {
+              "base64": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 7000000
+              },
+              "mime": {
+                "type": "string",
+                "enum": [
+                  "image/jpeg",
+                  "image/png",
+                  "image/webp"
+                ]
+              }
+            },
+            "required": [
+              "base64",
+              "mime"
+            ]
+          }
+        },
+        "required": [
+          "fullName",
+          "profession",
+          "education",
+          "about",
+          "payeeName",
+          "iban",
+          "bankName",
+          "whatsappNumber"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ok"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "updatePackage",
+      "method": "PATCH",
+      "path": "/api/public/admin/packages/$id",
+      "file": "src/routes/api/public/admin.packages.$id.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 150
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 4000
+          },
+          "price": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000000
+          },
+          "isActive": {
+            "type": "boolean"
+          },
+          "serviceIds": {
+            "maxItems": 200,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            }
+          },
+          "image": {
+            "type": "object",
+            "properties": {
+              "base64": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 7000000
+              },
+              "mime": {
+                "type": "string",
+                "enum": [
+                  "image/jpeg",
+                  "image/png",
+                  "image/webp"
+                ]
+              }
+            },
+            "required": [
+              "base64",
+              "mime"
+            ]
+          },
+          "removeImage": {
+            "type": "boolean"
+          },
+          "category": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "priceUnit": {
+            "type": "string",
+            "maxLength": 30
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "description",
+          "price",
+          "isActive",
+          "serviceIds"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ok"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "updateService",
+      "method": "PATCH",
+      "path": "/api/public/admin/services/$id",
+      "file": "src/routes/api/public/admin.services.$id.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 150
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 4000
+          },
+          "price": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000000
+          },
+          "deliveryNote": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "isActive": {
+            "type": "boolean"
+          },
+          "image": {
+            "type": "object",
+            "properties": {
+              "base64": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 7000000
+              },
+              "mime": {
+                "type": "string",
+                "enum": [
+                  "image/jpeg",
+                  "image/png",
+                  "image/webp"
+                ]
+              }
+            },
+            "required": [
+              "base64",
+              "mime"
+            ]
+          },
+          "removeImage": {
+            "type": "boolean"
+          },
+          "category": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "priceUnit": {
+            "type": "string",
+            "maxLength": 30
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "description",
+          "price",
+          "deliveryNote",
+          "isActive"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ok"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "sources": {
+    "expo/lib/lovable-api-version.ts": "sha256:bbc28bb4d07a1e7199dd69f190bbfaac8cdd318c897aebaf1647153f5536ce16",
+    "src/lib/api-auth.server.ts": "sha256:c12e6943f3a7e396340aff50f630e1f78ec789352ce58ed69c778f0b11e953cc",
+    "src/lib/api-route.ts": "sha256:fabfcda897ac0e5479e85ec6c8ea0939a3d89058eb8966cede6b41ce746247c0",
+    "src/lib/api-schemas/catalog.ts": "sha256:8d5cfb71d9bb6d255324108ab1025ef9112eb8e500e9d989b391f3e1b9e0dfa8",
+    "src/lib/catalog.server.ts": "sha256:47c820968d8c6b0d19806aa8aff00dfe96ac0b12f19acd1063b5cfbcb4f130ca",
+    "src/lib/order-message.ts": "sha256:823ddfb67d7dbcf856457ba2c077154832db854383af7efa4d6a429d7dc54939",
+    "src/lib/supabase-auth-api.server.ts": "sha256:ef4eb2aba0cab401a98c3f07bc1e8b3a748971547d926c8e2f48db452efbd640",
+    "src/routes/api/public/account.ts": "sha256:1d4b12b04d1f1be7a04aceb5603fc05fda64e04eaecb492b099750b41bfb5b82",
+    "src/routes/api/public/admin.catalog.ts": "sha256:98d9c96321d5f80687a10a188ef37097747d5fd4cd63e1431d601c62525a2720",
+    "src/routes/api/public/admin.packages.$id.ts": "sha256:2f639a96cfd8b2b66d2a4b3667235409daa33a69d5c3facc63295a05f913366c",
+    "src/routes/api/public/admin.packages.ts": "sha256:d8e9f8cfe987d9e43c6da1fdcb55bed72eb5110cbddabbe9411a72297a314315",
+    "src/routes/api/public/admin.profile.ts": "sha256:c773b3ed71325a938df89730e3ea185910fde67142cd46ce89f766c71f565b07",
+    "src/routes/api/public/admin.services.$id.ts": "sha256:7f5fa11a55604052e2a10187526354c55ed6faa1f4e103a131f7e721da587d26",
+    "src/routes/api/public/admin.services.ts": "sha256:3119e930dda85eb9e7a7ddd730e83e98cbec6e0851760d03f97d50d40d86166a",
+    "src/routes/api/public/catalog.ts": "sha256:028704fb91cf43d62fddff75ce61d7b42cd584de74989430e01c4632f9e02c91",
+    "src/routes/api/public/links.ts": "sha256:c22ad190547da85b21b35fcf599a9d2afa93b2d1c55a1e1b46105f478b9388b9",
+    "src/routes/api/public/orders.$id.ts": "sha256:804a455468a886eef07cc5de34b0748f3a1c026be46fdd7a1eba87f326e36b0b",
+    "src/routes/api/public/orders.mine.ts": "sha256:cf91be4a24f9ae271410761e0e604875c6cec75e731ccf7de782c7a48f3813b6",
+    "src/routes/api/public/orders.ts": "sha256:96b17b60b28ca640b69f98417755245daedfc6172a6b03b7ad9096701ae05cdf",
+    "src/routes/api/public/version.ts": "sha256:a0e9680baf0700f6716d068920d21c470034b70aa4461ab38f1d02f25bf5c49b",
+    "src/start.ts": "sha256:f3679c32558fb8ae503ed1d14393d10d7b8f13124769fe6cd00a862a18414679"
+  }
+}

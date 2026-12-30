@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1798619909595,
+      "tag": "0000_create_sec_atlas_schema",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798625666832,
+      "tag": "0001_restrict_owner_profile_reads",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798627067482,
+      "tag": "0002_members_categories_units",
+      "breakpoints": true
+    }
+  ]
+}

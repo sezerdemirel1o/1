@@ -1,0 +1,23 @@
+{
+  "configVersion": 0,
+  "apple": {
+    "info": {
+      "en-US": {
+        "title": "SEÇ Atlas: İSG Danışmanlık",
+        "subtitle": "İSG hizmetleri ve paketleri",
+        "description": "SEÇ Atlas, iş sağlığı ve güvenliği (İSG) alanında ihtiyaç duyduğunuz hizmetleri tek yerden seçip sipariş vermenizi sağlar. İSG dokümantasyonu, risk değerlendirmesi, acil durum planları, eğitim materyalleri, Excel takip sistemleri ve online danışmanlık hizmetlerini inceleyin; istediklerinizi seçerek kendi paketinizi oluşturun.\n\nNeler yapabilirsiniz?\n• Hizmetleri kategorilere göre inceleyin\n• Hazır paketleri seçin veya hizmetleri tek tek ekleyerek kendi paketinizi oluşturun\n• Her hizmet için istediğiniz detayları ve teslim süresini yazın\n• Banka havalesi/EFT ile ödeme yapıp ödeme bildiriminizi uygulamadan gönderin\n• Siparişlerinizi ve ödeme durumunuzu üyeliğinizden takip edin\n\nHizmetler danışmanlık ve rehberlik niteliğindedir; mevzuatın zorunlu tuttuğu iş güvenliği uzmanı, işyeri hekimi veya OSGB hizmetlerinin yerine geçmez.",
+        "keywords": ["iş", "sağlığı", "güvenliği", "risk", "değerlendirmesi", "acil", "durum", "eğitim", "doküman", "osgb"],
+        "promoText": "İSG dokümantasyonu, risk değerlendirmesi, eğitim materyalleri ve online danışmanlık hizmetlerini seçin, kendi paketinizi oluşturun."
+      }
+    }
+  },
+  "play": {
+    "info": {
+      "en-US": {
+        "title": "SEÇ Atlas: İSG Danışmanlık",
+        "shortDescription": "İSG hizmetlerini inceleyin, kendi paketinizi oluşturun ve sipariş verin.",
+        "fullDescription": "SEÇ Atlas, iş sağlığı ve güvenliği (İSG) danışmanlık hizmetlerini tek bir uygulamada sunar. İSG dokümantasyonu, risk değerlendirmesi, acil durum planı, eğitim sunumları, Excel takip sistemleri ve online danışmanlık hizmetlerini inceleyebilir, ihtiyacınız olanları seçerek kendi paketinizi oluşturabilirsiniz.\n\nHizmetler kategorilere ayrılmıştır: İSG dokümantasyon hizmetleri, risk değerlendirmesi ve acil durum yönetimi, eğitim hizmetleri ve eğitim materyalleri, canlı online eğitimler, İSG Excel sistemleri ve dijital araçlar, revizyon ve güncelleme, saha ve teknik danışmanlık, online rehberlik.\n\nAylık danışmanlık aboneliklerini ve hazır dijital doküman paketlerini seçebilir ya da hizmetleri tek tek ekleyebilirsiniz. Her hizmet için istediğiniz detayları ve teslim süresini yazabilirsiniz.\n\nÖdeme banka havalesi veya EFT ile yapılır. Ödemenizi yaptıktan sonra uygulamadan ödeme bildiriminizi gönderirsiniz; siparişlerinizi ve ödeme durumunuzu üyeliğinizden takip edersiniz.\n\nSipariş vermek için ücretsiz üyelik oluşturmanız yeterlidir. Üyeliğinizi dilediğiniz zaman uygulama içinden silebilirsiniz.\n\nHizmetler danışmanlık ve rehberlik niteliğindedir; mevzuatın zorunlu tuttuğu iş güvenliği uzmanı, işyeri hekimi veya OSGB hizmetlerinin yerine geçmez."
+      }
+    }
+  }
+}
